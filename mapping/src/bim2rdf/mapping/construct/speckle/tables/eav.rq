@@ -1,0 +1,12 @@
+prefix eav:     <urn:speckle:data:eav:>
+prefix spkl:    <urn:speckle:>
+
+construct {
+  ?e   a               spkl:EAV.
+}
+#select  *
+{
+  ?e eav:object_index ?oix.
+  ?e eav:path_index   ?pix.
+
+}

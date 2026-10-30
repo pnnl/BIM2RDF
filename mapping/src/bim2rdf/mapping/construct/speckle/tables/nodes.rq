@@ -1,0 +1,14 @@
+prefix nodes:      <urn:speckle:data:nodes:>
+prefix spkl:       <urn:speckle:>
+prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+
+
+construct {
+  ?n a  spkl:Node.
+  ?n rdfs:label ?name.
+}
+#select  *
+{
+  ?n nodes:id   ?_.
+  optional {?n nodes:name ?name}
+}

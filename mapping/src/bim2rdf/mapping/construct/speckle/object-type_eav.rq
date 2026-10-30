@@ -1,0 +1,20 @@
+prefix objects:      <urn:speckle:data:objects:>
+prefix object_type:      <urn:speckle:data:object_type:>
+prefix type_eav:      <urn:speckle:data:type_eav:>
+prefix spkl:       <urn:speckle:>
+
+construct {
+  ?object spkl:type_eav ?typeav.
+}
+#select *
+where {
+  ?object  a spkl:Object.
+  ?object  objects:object_index     ?i.
+  ?object  objects:_version_id             ?_v.
+  ?objtype object_type:object_index ?i.
+  ?objtype object_type:type_index   ?ti.
+  ?objtype object_type:_version_id         ?_v.
+  ?typeav  type_eav:type_index      ?ti.
+  ?typeav  type_eav:_version_id            ?_v.
+}
+

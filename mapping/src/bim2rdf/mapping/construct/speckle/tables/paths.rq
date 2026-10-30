@@ -1,0 +1,14 @@
+prefix paths: <urn:speckle:data:paths:>
+prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+prefix spkl:  <urn:speckle:>
+
+construct {
+  ?p  a               spkl:Path.
+  ?p  rdfs:label      ?pathStr.
+}
+#select  *
+{
+  ?p paths:path_index ?pix.
+  ?p paths:path       ?pathStr.
+
+}

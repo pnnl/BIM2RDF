@@ -1,0 +1,15 @@
+prefix node_kinds: <urn:speckle:data:node_kinds:>
+prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#>
+prefix spkl:       <urn:speckle:>
+
+construct {
+  ?nk a                   spkl:NodeKind.
+  ?nk rdfs:label          ?kname.
+  ?nk rdfs:comment        ?kdesc.
+}
+#select  *
+{
+  ?nk node_kinds:kind ?kcode.
+  ?nk node_kinds:name ?kname.
+  optional { ?nk node_kinds:description    ?kdesc   }
+}

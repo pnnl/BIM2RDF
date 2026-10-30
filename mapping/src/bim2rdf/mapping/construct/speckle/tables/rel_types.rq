@@ -1,0 +1,16 @@
+prefix rel_types: <urn:speckle:data:rel_types:>
+prefix rdf:       <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#>
+prefix spkl:      <urn:speckle:>
+
+construct {
+  ?rt a                 spkl:RelType.
+  ?rt rdfs:label        ?rname.
+  ?rt rdfs:comment      ?desc.
+}
+#select  *
+{
+  ?rt rel_types:rel  ?rcode.
+  ?rt rel_types:name ?rname.
+  optional { ?rt rel_types:description   ?desc   } #TODO: why this not showing up?!
+}

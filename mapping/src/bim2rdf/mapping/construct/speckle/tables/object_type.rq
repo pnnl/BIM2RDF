@@ -1,0 +1,9 @@
+prefix object_type: <urn:speckle:data:object_type:>
+prefix spkl:        <urn:speckle:>
+
+construct { ?ot a spkl:ObjectType. }
+#select  *
+{
+  ?ot object_type:object_index ?oix.
+  ?ot object_type:type_index   ?tix.
+}

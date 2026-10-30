@@ -1,0 +1,10 @@
+prefix types: <urn:speckle:data:types:>
+prefix spkl:  <urn:speckle:>
+
+construct {
+  ?ty a                spkl:Type.
+}
+#select  *
+{
+  ?ty types:type_index ?_.
+}

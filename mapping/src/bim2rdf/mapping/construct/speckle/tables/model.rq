@@ -1,0 +1,12 @@
+prefix model: <urn:speckle:data:model:>
+prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+prefix spkl:  <urn:speckle:>
+
+construct {
+  ?m a      spkl:Model.
+  ?m rdfs:label  ?path.
+}
+#select  *
+{
+  ?m model:path   ?path.
+}

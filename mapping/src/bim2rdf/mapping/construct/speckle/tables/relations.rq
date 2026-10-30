@@ -1,0 +1,9 @@
+prefix relations:  <urn:speckle:data:relations:>
+prefix spkl:       <urn:speckle:>
+
+construct {
+  ?r    a              spkl:Relation.
+}
+{
+  ?r relations:rel ?_.
+}

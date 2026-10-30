@@ -1,0 +1,13 @@
+prefix objects: <urn:speckle:data:objects:>
+prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+prefix spkl:  <urn:speckle:>
+
+construct {
+  ?o a      spkl:Object.
+  ?o rdfs:label  ?appId.
+}
+#select  *
+{
+  ?o objects:object_index   ?oix.
+  ?o objects:application_id ?appId.
+}

@@ -1,0 +1,11 @@
+prefix type_eav:    <urn:speckle:data:type_eav:>
+prefix spkl:        <urn:speckle:>
+
+construct {
+  ?t   a               spkl:TypeEAV.
+}
+#select  *
+{
+  ?t type_eav:type_index ?tix.
+  ?t type_eav:path_index ?pix.
+}

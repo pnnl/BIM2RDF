@@ -1,0 +1,55 @@
+# i think this will be just a temporary/intermediate graph
+# just to substitute the nodes with objects, definitions, ...etc.
+prefix nodes:      <urn:speckle:data:nodes:>
+prefix node_kinds:      <urn:speckle:data:node_kinds:>
+prefix rel:      <urn:speckle:data:relations:>
+prefix rel_types:      <urn:speckle:data:rel_types:>
+prefix spkl:       <urn:speckle:>
+
+construct {
+?subject spkl:kind   ?skt.
+?subject spkl:type   ?sot.
+?subject spkl:node   ?subject.
+?subject ?predicate  ?object.
+?object  spkl:kind   ?okt.
+?object  spkl:type   ?oot.
+?object spkl:node   ?object.
+}
+#select *
+where {
+  ?r rel:src ?src.
+  ?r rel:rel ?rti.
+  ?r rel:dst ?dst.
+  ?r rel:_version_id                ?_v.
+
+  ?subject nodes:id       ?src.
+  ?subject nodes:_version_id        ?_v.
+  ?rt      rel_types:rel   ?rti.
+  ?rt      rel_types:name ?rn.
+  ?rt      rel_types:_version_id    ?_v.
+  ?object  nodes:id       ?dst.
+  ?object  nodes:_version_id        ?_v.
+
+  ?subject nodes:kind      ?ski.
+  ?snk     node_kinds:kind ?ski.
+  ?snk     node_kinds:name ?snkn.
+  ?snk     node_kinds:_version_id   ?_v.
+  ?rt      rel_types:src_ns ?srcns.
+
+  ?object  nodes:kind       ?oki.
+  ?onk     node_kinds:kind  ?oki.
+  ?onk     node_kinds:name  ?onkn.
+  ?onk     node_kinds:_version_id   ?_v.
+  ?rt      rel_types:dst_ns ?dstns.
+
+  # keeping these together makes for performance.
+  # idk why it matters.
+  BIND(IRI(CONCAT(str(spkl:), str(?rn )))    AS ?predicate)
+  BIND(IRI(CONCAT(str(spkl:), str(?snkn )))  AS ?skt)  # kind 'type'
+  BIND(IRI(CONCAT(str(spkl:), str(?srcns ))) AS ?sot) # 
+  BIND(IRI(CONCAT(str(spkl:), str(?onkn )))  AS ?okt)
+  BIND(IRI(CONCAT(str(spkl:), str(?dstns ))) AS ?oot)
+
+  #filter(<urn:speckle:data:nodes:id:035ffc20-5f44-4ef9-9699-9f33229fa4be> = ?subject )
+}
+

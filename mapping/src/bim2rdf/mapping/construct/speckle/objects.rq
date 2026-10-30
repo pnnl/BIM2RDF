@@ -1,0 +1,29 @@
+prefix nodes:      <urn:speckle:data:nodes:>
+prefix objects: <urn:speckle:data:objects:>
+prefix rel:      <urn:speckle:data:relations:>
+prefix spkl: <urn:speckle:>
+
+construct {
+
+?node  spkl:object ?object. # intent is to connect node->object
+}
+#select *
+where {
+   ?node     spkl:type          spkl:object.
+   ?node     nodes:id           ?nid.
+   ?node     nodes:_version_id               ?_v.
+   {
+     ?r      rel:src            ?nid.
+     ?r      rel:_version_id                 ?_v.
+   }
+   union
+  {
+    ?r       rel:dst            ?nid.
+    ?r       rel:_version_id                 ?_v.    
+  }
+   ?object   objects:object_index ?nid.
+   ?object   objects:_version_id             ?_v.
+   ?object a spkl:Object.
+
+}
+

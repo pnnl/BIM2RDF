@@ -1,0 +1,26 @@
+prefix spkl:     <urn:speckle:>
+prefix eav:      <urn:speckle:data:eav:>
+prefix type_eav: <urn:speckle:data:type_eav:>
+prefix paths:    <urn:speckle:data:paths:>
+
+construct {
+?e spkl:path ?p.
+}
+#select * 
+where {
+{
+  ?e a spkl:EAV.
+  ?e eav:path_index ?i.
+  ?e eav:_version_id            ?_v.
+}
+union
+{
+  ?e a spkl:TypeEAV.
+  ?e type_eav:path_index ?i.
+  ?e type_eav:_version_id       ?_v.
+}
+?p paths:path_index     ?i.
+?p paths:_version_id            ?_v.
+}
+
+
