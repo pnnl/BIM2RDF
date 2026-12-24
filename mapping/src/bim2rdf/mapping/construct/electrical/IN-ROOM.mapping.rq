@@ -1,0 +1,35 @@
+prefix nodes:      <urn:speckle:data:nodes:>
+prefix node_kinds:      <urn:speckle:data:node_kinds:>
+prefix rel:      <urn:speckle:data:relations:>
+prefix rel_types:      <urn:speckle:data:rel_types:>
+prefix spkl:       <urn:speckle:>
+prefix objects: <urn:speckle:data:objects:>
+PREFIX s223: <http://data.ashrae.org/standard223#>
+ 
+
+CONSTRUCT 
+{    
+    ?this1 s223:hasPhysicalLocation ?this2 
+}
+
+WHERE
+{
+
+    ?thing1 spkl:IN_ROOM ?thing2.
+  
+    ?thing1 spkl:object ?this1.
+    ?this1 a spkl:Object.
+
+   # ?this1 spkl:eav ?eav1.
+   # ?eav1 <urn:speckle:path> ?path1.
+   # ?path1 a spkl:Path.
+   # ?path1 	<urn:speckle:data:paths:path> "category".
+   # ?eav1 <urn:speckle:data:eav:value_string> ?value1. 
+
+   ?thing2 spkl:object ?this2.
+   ?this2 a spkl:Object.
+   ?this2 spkl:eav ?eav2.
+   ?eav2 <urn:speckle:path> ?path2.
+   ?path2 	<urn:speckle:data:paths:path> "category".
+   ?eav2 <urn:speckle:data:eav:value_string> "Rooms".
+} 

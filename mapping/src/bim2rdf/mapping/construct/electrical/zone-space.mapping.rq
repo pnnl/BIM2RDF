@@ -1,0 +1,39 @@
+PREFIX sp: <http://spinrdf.org/sp#>
+PREFIX obj: <http://www.openrdf.org/rdf/2009/object#>
+PREFIX urn: <http://fliqz.com/>
+PREFIX s223: <http://data.ashrae.org/standard223#>
+prefix objects: <urn:speckle:data:objects:>
+prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+prefix spkl:  <urn:speckle:>
+
+ CONSTRUCT 
+ {
+  
+
+?object1 s223:hasDomainSpace ?object2.
+ }
+
+
+
+WHERE
+  
+{
+
+?object1 a spkl:Object.
+?object1 spkl:eav ?eav1.
+?eav1 <urn:speckle:data:eav:value_string> "HVAC Zones". #substitute the string value for any other category
+?object1 spkl:eav ?eav2.
+?eav2 <urn:speckle:path> ?path.
+?path 	spkl:data:paths:path "properties.Parameters.Instance Parameters.Identity Data.Name".
+?eav2 <urn:speckle:data:eav:value_string> ?value.
+  
+
+?object2 a spkl:Object.
+?object2 spkl:eav ?eav3.
+?eav3 <urn:speckle:data:eav:value_string> "Spaces".
+?object2 spkl:eav ?eav4.
+?eav4 <urn:speckle:path> ?path2.
+?path2 spkl:data:paths:path "properties.Parameters.Instance Parameters.Energy Analysis.Zone".
+?eav4 <urn:speckle:data:eav:value_string> ?value.
+
+}

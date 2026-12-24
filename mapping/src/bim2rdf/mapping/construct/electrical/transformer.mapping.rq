@@ -1,0 +1,32 @@
+PREFIX urn: <http://fliqz.com/>
+PREFIX s223: <http://data.ashrae.org/standard223#>
+prefix objects: <urn:speckle:data:objects:>
+prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+prefix spkl:  <urn:speckle:>
+Prefix s223x: <urn:pnnl:extentions:>
+Prefix bdg:   <urn:pnnl:shape:>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+CONSTRUCT 
+{ 
+?object a s223:ElectricEnergyTransformer.
+?object rdfs:label "ElectricEnergyTransformer"^^xsd:string.
+
+}
+
+WHERE
+{
+?object a spkl:Object.
+?object objects:application_id ?objectid.
+?object spkl:eav ?eav.
+?eav <urn:speckle:path> ?path.
+?path 	<urn:speckle:data:paths:path> "category".
+?eav <urn:speckle:data:eav:value_string> "Electrical Equipment". 
+   
+?object spkl:eav ?eav2.
+?eav2 <urn:speckle:path> ?path2.
+?path2 <urn:speckle:data:paths:path> "family". 
+?eav2 <urn:speckle:data:eav:value_string> ?familyname. 
+filter(contains((?familyname), "Panel") || contains((?familyname), "Transformer")).  
+}
+

@@ -1,0 +1,125 @@
+prefix nodes:      <urn:speckle:data:nodes:>
+prefix node_kinds:      <urn:speckle:data:node_kinds:>
+prefix rel:      <urn:speckle:data:relations:>
+prefix rel_types:      <urn:speckle:data:rel_types:>
+prefix spkl:       <urn:speckle:>
+prefix objects: <urn:speckle:data:objects:>
+PREFIX s223: <http://data.ashrae.org/standard223#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+Prefix s223x: <urn:pnnl:extentions:>
+Prefix bdg:   <urn:pnnl:shape:>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+PREFIX quantitykind: <http://qudt.org/vocab/quantitykind/> 
+PREFIX unit: <http://qudt.org/vocab/unit/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ 
+
+CONSTRUCT {
+?elecpanel s223:cnx ?conn.
+?conn a s223:OutletConnectionPoint.
+?conn rdfs:label "OutletConnectionPoint"^^xsd:string.
+?conn s223:hasMedium ?medium. 
+?conn s223:cnx ?wire.
+?wire a s223:Conductor.
+?wire rdfs:label "Conductor"^^xsd:string.
+?wire s223:hasMedium  ?medium.
+?wire s223:cnx ?inlet.
+?inlet a s223:InletConnectionPoint. 
+?inlet rdfs:label "InletConnectionPoint"^^xsd:string.
+?inlet s223:hasMedium ?medium. 
+?inlet s223:cnx ?lightngfixture.
+
+
+} 
+
+WHERE 
+{
+
+ ?elecpanel a bdg:ElectricityPanel.
+ ?elecpanel a spkl:Object.
+ ?elecpanel objects:application_id ?objectid1.
+ ?elecpanel spkl:eav ?eav.
+ ?eav <urn:speckle:path> ?path.
+ ?path 	<urn:speckle:data:paths:path> "category".
+ ?eav <urn:speckle:data:eav:value_string> "Electrical Equipment". 
+  
+ ?elecpanel spkl:eav ?eav1.
+ ?eav1 <urn:speckle:path> ?path1.
+ ?path1 	spkl:data:paths:path "properties.Parameters.Instance Parameters.General.Panel Name".
+ ?eav1 <urn:speckle:data:eav:value_string> ?value.
+  
+
+{
+?lightngfixture a s223:ElectricityOutlet.
+?lightngfixture a spkl:Object.
+?lightngfixture objects:application_id ?objectid2.
+?lightngfixture spkl:eav ?eav2.
+?eav2 <urn:speckle:path> ?path2.
+?path2 	<urn:speckle:data:paths:path> "category".
+?eav2 <urn:speckle:data:eav:value_string> "Lighting Devices". 
+
+?lightngfixture spkl:eav ?eav3.
+?eav3 <urn:speckle:path> ?path3.
+?path3 	spkl:data:paths:path "properties.Parameters.Instance Parameters.Electrical - Loads.Panel".
+?eav3 <urn:speckle:data:eav:value_string> ?value.  
+
+
+?lightngfixture spkl:eav ?eav4.
+?eav4 <urn:speckle:path> ?path4.
+?path4 	spkl:data:paths:path "properties.Parameters.Instance Parameters.Electrical - Loads.Circuit Number".
+?eav4 <urn:speckle:data:eav:value_string> ?value1. 
+
+}
+
+?wire a spkl:Object.
+?wire objects:application_id ?objectid3.
+?wire spkl:eav ?eav5.
+?eav5 <urn:speckle:path> ?path5.
+?path5 	<urn:speckle:data:paths:path> "category".
+?eav5 <urn:speckle:data:eav:value_string> "Electrical Circuits". 
+
+?wire spkl:eav ?eav6.
+?eav6 <urn:speckle:path> ?path6.
+?path6 	spkl:data:paths:path "properties.Parameters.Instance Parameters.Electrical - Loads.Panel".
+?eav6 <urn:speckle:data:eav:value_string> ?value.   
+
+?wire spkl:eav ?eav7.
+?eav7 <urn:speckle:path> ?path7.
+?path7 	spkl:data:paths:path "properties.Parameters.Instance Parameters.Electrical - Loads.Circuit Number".
+?eav7 <urn:speckle:data:eav:value_string> ?value1.  
+  
+?elecpanel spkl:eav ?eav8.
+?eav8 <urn:speckle:path> ?path8.
+?path8 	spkl:data:paths:path "properties.Parameters.Instance Parameters.Electrical - Circuiting.Electrical Data".
+?eav8 <urn:speckle:data:eav:value_string> ?value2.
+  
+ OPTIONAL
+    {
+     ?eav8 <urn:speckle:data:eav:value_string> ?value2.
+      filter(contains(?value2, "480 V/3")).  
+      BIND(s223:AC-480VLL-3Ph-60Hz as ?medium)
+    }
+OPTIONAL
+    {
+      ?eav8 <urn:speckle:data:eav:value_string> ?value2.
+      filter(contains(?value2, "208 V/3")).  
+      BIND(s223:AC-208VLL-3Ph-60Hz as ?medium) 
+    }
+OPTIONAL
+    {
+      ?eav8 <urn:speckle:data:eav:value_string> ?value2.
+      filter(contains(?value2, "120 V/")).  
+      BIND(s223:AC-120VLN-1Ph-60Hz as ?medium)
+    }
+OPTIONAL
+    {
+     ?eav8 <urn:speckle:data:eav:value_string> ?value2.
+      filter(contains(?value2, "240 V/")).  
+      BIND(s223:AC-240VLL-208VLN-120VLN-1Ph-60Hz as ?medium)
+    }
+
+#convert blank nodes to iri based on the instance avalaible in Revit
+BIND(iri(concat(str(?wire), str("#outlectconnectionpoint")))   as ?conn)
+BIND(iri(concat(str(?lightngfixture), str("#inletconnectionpoint")))   as ?inlet)
+
+} 

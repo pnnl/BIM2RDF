@@ -1,0 +1,50 @@
+prefix nodes:      <urn:speckle:data:nodes:>
+prefix node_kinds:      <urn:speckle:data:node_kinds:>
+prefix rel:      <urn:speckle:data:relations:>
+prefix rel_types:      <urn:speckle:data:rel_types:>
+prefix spkl:       <urn:speckle:>
+prefix objects: <urn:speckle:data:objects:>
+PREFIX s223: <http://data.ashrae.org/standard223#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+Prefix s223x: <urn:pnnl:extentions:>
+Prefix bdg:   <urn:pnnl:shape:>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+PREFIX quantitykind: <http://qudt.org/vocab/quantitykind/> 
+PREFIX unit: <http://qudt.org/vocab/unit/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+CONSTRUCT {
+?breakerinlet s223:cnx ?elecbreaker.
+?breakerinlet a s223:InletConnectionPoint. 
+?breakerinlet rdfs:label "InletConnectionPoint"^^xsd:string.
+?breakerinlet s223:hasMedium ?medium. 
+?elecbreaker a s223:ElectricityBreaker.
+?elecbreaker s223:cnx ?out.
+?out a s223:OutletConnectionPoint.
+?out rdfs:label "OutletConnectionPoint"^^xsd:string.
+?out s223:hasMedium ?medium. 
+?elecpanel s223:contains ?elecbreaker.
+?out s223:mapsTo ?conn.
+
+}  
+
+WHERE 
+{
+?elecpanel a bdg:ElectricityPanel.
+?elecpanel s223:cnx ?conn.
+?conn a s223:OutletConnectionPoint.
+?conn s223:hasMedium ?medium. 
+?conn s223:cnx ?luminairewire.
+?luminairewire a s223:Conductor.
+?luminairewire s223:cnx ?inlet.
+?inlet a s223:InletConnectionPoint. 
+?inlet s223:cnx ?endload.
+?endload a s223:Luminaire.
+
+ 
+#convert blank nodes to iri based on the instance avalaible in Revit
+BIND(iri(concat(str(?luminairewire), str("#breakerinlet")))   as ?breakerinlet)
+BIND(iri(concat(str(?luminairewire), str("#electricitybreaker")))   as ?elecbreaker)
+BIND(iri(concat(str(?luminairewire), str("#electricitybreakeroutlet")))   as ?out)
+
+}

@@ -1,0 +1,31 @@
+PREFIX urn: <http://fliqz.com/>
+PREFIX s223: <http://data.ashrae.org/standard223#>
+prefix objects: <urn:speckle:data:objects:>
+prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+prefix spkl:  <urn:speckle:>
+
+ CONSTRUCT 
+ {
+
+   ?node a s223:PhysicalSpace.
+}
+
+where 
+{
+#?node spkl:kind spkl:LEVEL. #
+
+ ?node spkl:object ?this.
+ ?this a spkl:Object.
+ ?this objects:application_id ?objectid.
+ ?this spkl:eav ?eav.
+ ?eav a spkl:EAV.
+ ?eav <urn:speckle:path> ?path.
+ ?path a spkl:Path.
+ ?path 	<urn:speckle:data:paths:path> "category".
+ ?eav <urn:speckle:data:eav:value_string> "Floors". 
+?this spkl:eav ?eav2.
+?eav2 <urn:speckle:path> ?path2.
+?path2 spkl:data:paths:path "properties.Parameters.Instance Parameters.Phasing.Phase Created".
+?eav2 <urn:speckle:data:eav:value_string> ?_.
+
+}

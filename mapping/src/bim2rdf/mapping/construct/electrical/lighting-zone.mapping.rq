@@ -1,0 +1,39 @@
+PREFIX s223: <http://data.ashrae.org/standard223#>
+prefix objects: <urn:speckle:data:objects:>
+prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+prefix spkl:  <urn:speckle:>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+prefix eav:     <urn:speckle:data:eav:>
+prefix nodes:      <urn:speckle:data:nodes:>
+prefix paths:    <urn:speckle:data:paths:>
+prefix nodes:      <urn:speckle:data:nodes:>
+prefix objects: <urn:speckle:data:objects:>
+prefix rel:      <urn:speckle:data:relations:>
+prefix spkl: <urn:speckle:>
+
+CONSTRUCT 
+{
+
+?object   a    s223:Zone.
+?object   s223:hasDomain    s223:Domain-Lighting.
+#?object rdfs:label "Zone-Lighting"^^xsd:string.
+
+}
+
+where 
+{
+
+?object a spkl:Object.
+?object objects:_model_name "electrical".
+?object objects:application_id ?objectid.
+?object spkl:eav ?eav.
+?eav eav:_model_name "electrical".
+?eav <urn:speckle:path> ?path.
+?path paths:_model_name "electrical".
+?path 	<urn:speckle:data:paths:path> "category".
+?eav <urn:speckle:data:eav:value_string> "HVAC Zones". 
+?object spkl:eav ?eav2.
+?eav2 <urn:speckle:data:eav:internal_definition_name>  "ZONE_PHASE".
+?eav2 <urn:speckle:data:eav:value_string> "New Construction".
+
+}

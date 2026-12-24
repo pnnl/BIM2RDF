@@ -1,0 +1,40 @@
+PREFIX urn: <http://fliqz.com/>
+PREFIX s223: <http://data.ashrae.org/standard223#>
+prefix objects: <urn:speckle:data:objects:>
+prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+prefix spkl:  <urn:speckle:>
+
+ CONSTRUCT 
+ {
+
+  ?floor s223:contains ?room.
+}
+
+where 
+{
+
+
+
+ ?floor a spkl:Object.
+ ?floor objects:application_id ?objectid.
+ ?floor spkl:eav ?eav.
+ ?eav <urn:speckle:path> ?path.
+ ?path 	<urn:speckle:data:paths:path> "category".
+ ?eav <urn:speckle:data:eav:value_string> "Floors". 
+?floor spkl:eav ?eav2.
+?eav2 <urn:speckle:path> ?path2.
+?path2 spkl:data:paths:path "properties.Parameters.Instance Parameters.Constraints.Level".
+?eav2 <urn:speckle:data:eav:value_string> ?level.
+
+
+?room a spkl:Object.
+?room spkl:eav ?eav1.
+?eav1 <urn:speckle:path> ?path1.
+?path1 	<urn:speckle:data:paths:path> "category".
+?eav1 <urn:speckle:data:eav:value_string> "Rooms".
+?room spkl:eav ?eav3.
+?eav3 <urn:speckle:path> ?path3.
+?path3 spkl:data:paths:path "properties.Parameters.Instance Parameters.Constraints.Level".
+?eav3 <urn:speckle:data:eav:value_string> ?level.
+
+}

@@ -1,0 +1,57 @@
+prefix nodes:      <urn:speckle:data:nodes:>
+prefix node_kinds:      <urn:speckle:data:node_kinds:>
+prefix rel:      <urn:speckle:data:relations:>
+prefix rel_types:      <urn:speckle:data:rel_types:>
+prefix spkl:       <urn:speckle:>
+prefix objects: <urn:speckle:data:objects:>
+PREFIX s223: <http://data.ashrae.org/standard223#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+Prefix s223x: <urn:pnnl:extentions:>
+Prefix bdg:   <urn:pnnl:shape:>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+PREFIX quantitykind: <http://qudt.org/vocab/quantitykind/> 
+PREFIX unit: <http://qudt.org/vocab/unit/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+CONSTRUCT{
+?object1 s223:cnx  ?cp.
+?cp  a s223:OutletConnectionPoint.
+?cp rdfs:label "OutletConnectionPoint"^^xsd:string.
+?cp s223:hasMedium s223:EM-Light.
+?cp     s223:cnx   ?conn.
+?conn  a   s223:Connection.
+?conn rdfs:label  "Connection"^^xsd:string.
+?conn  s223:hasMedium    s223:EM-Light.
+?conn     s223:cnx  ?c.
+?c a s223:InletConnectionPoint.
+?c s223:hasMedium s223:EM-Light.
+?c rdfs:label "InletConnectionPoint"^^xsd:string.
+?c s223:cnx ?object2.
+}
+
+
+WHERE 
+  
+{
+
+?object2 a spkl:Object.
+?object2 spkl:eav ?eav1.
+?eav1 <urn:speckle:data:eav:value_string> "Spaces". 
+?object2 objects:application_id ?objectid.  
+
+  
+
+ ?object1 a spkl:Object.
+ ?object1 spkl:eav ?eav3.
+ ?eav3 <urn:speckle:data:eav:value_string> "Lighting Fixtures".
+ ?object1 spkl:eav ?eav4.
+ ?eav4 <urn:speckle:path> ?path2.
+ ?path2 spkl:data:paths:path "properties.spaceApplicationId".
+ ?eav4 <urn:speckle:data:eav:value_string> ?objectid.
+
+BIND(iri(concat(str(?object1), str("#emlightoutletconnectionpoint")))   as ?cp)
+BIND(iri(concat(str(?object1), str("#emlightconnection")))   as ?conn)
+BIND(iri(concat(str(?object1), str("#emlightinletconnectionpoint")))   as ?c)
+
+  
+}
